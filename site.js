@@ -2,7 +2,7 @@
 const REGISTER_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf69wwVc-SbedNtUcvbTx0MuECi4CSDu4kUj3SwHBGGuRNF3g/viewform";
 const SPONSOR_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfUw2hdGM48Wno9_Rd5Qn9v3o48OMjSxv4tCVeEhbPk320oQA/viewform";
 const RULES_URL = "rules.html";
-const DISCORD_URL = "https://discord.gg/hH5B7P2Pfw"; // Leave empty to hide the Discord mention.
+const DISCORD_URL = "https://discord.gg/ahUPYyKqCp"; // Leave empty to hide the Discord mention.
 const CONTACT_EMAIL = "support@nurbly.com";
 
 // Analytics. Paste the website ID from the Umami dashboard to switch it on. Leave it empty to load nothing.
