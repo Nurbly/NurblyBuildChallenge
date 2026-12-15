@@ -24,6 +24,8 @@ Give every place you post the challenge its own tagged link. `utm_source` says w
 
 Use lowercase letters, digits, dots, dashes and underscores. The site drops any other character and cuts each value at 40 characters. A link with no `utm_source` counts as untagged.
 
+`cad-competition.html` is the page for people who find the challenge through a search. Search results can't carry a tagged link, so the page names itself with `data-source` on its `<html>` tag. Anyone who arrives there from outside the site without a tag counts as `cad-competition-page`.
+
 A tagged visit does three things.
 
 1. Umami files the visit under its tags.
@@ -36,7 +38,9 @@ The tags follow the visitor between the landing page and the rules page inside t
 
 ## Rules and share image
 
-The official rules live in `rules.html`. When the rules change, update its "Last updated" date and check that the landing page's hero facts, prizes, dates, stage deadlines and judging still match.
+The official rules live in `rules.html`. When the rules change, update its "Last updated" date and check that the landing page's hero facts, prizes, dates, stage deadlines and judging still match. Check `cad-competition.html` too, where each answer restates a rule.
+
+When you add a page, list it in `sitemap.xml`.
 
 The link preview image is `assets/share.png` (1200 by 630). It repeats the prize total and the start date, so rebuild it when either changes. Edit `tools/share-image.html`, then run this from the repo root in PowerShell.
 

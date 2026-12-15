@@ -23,7 +23,13 @@ TAG_KEYS.forEach(key => {
   const value = (query.get(key) || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 40);
   if (value) tags[key] = value;
 });
-// A link with no utm_source is untagged, whatever else it carries.
+// A page can name itself as the source with data-source on its <html> tag, as cad-competition.html does. The
+// name stands in when a visitor arrives from outside the site with no utm_source. Someone who came from another
+// page here keeps no name, because this page isn't what brought them.
+const pageSource = document.documentElement.dataset.source;
+const cameFromHere = document.referrer !== "" && new URL(document.referrer).host === location.host;
+if (!tags.utm_source && pageSource && !cameFromHere) tags.utm_source = pageSource;
+// A link with no utm_source is otherwise untagged, whatever else it carries.
 const source = tags.utm_source ? TAG_KEYS.map(key => tags[key]).filter(Boolean).join("/") : "";
 
 // The registration form, with the tag filled in as the "Other" answer when there is one.
